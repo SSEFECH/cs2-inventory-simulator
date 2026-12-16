@@ -53,7 +53,7 @@ export function YandexGamesSdk() {
         if (!window.YaGames) {
           await new Promise<void>((resolve, reject) => {
             const script = document.createElement("script");
-            script.src = "https://sdk.games.s3.yandex.net/sdk.js";
+            script.src = "/sdk.js";
             script.async = true;
             script.onload = () => resolve();
             script.onerror = () => reject(new Error("Yandex Games SDK failed to load"));
