@@ -349,3 +349,162 @@
     #000 0.283662px -0.958924px 0px,
     #000 0.96017px -0.279415px 0px;
 }
+
+
+/* Skinbro-inspired shell. Existing simulator components remain mounted inside it. */
+.skinbro-layout {
+  --skinbro-bg: #090b10;
+  --skinbro-panel: #10141d;
+  --skinbro-line: rgb(255 255 255 / 7%);
+  --skinbro-muted: #858b9b;
+  --skinbro-accent: #a7f34a;
+  display: flex;
+  min-height: 100vh;
+  color: #f4f6fb;
+  background:
+    radial-gradient(ellipse at 70% -15%, rgb(167 243 74 / 8%), transparent 42%),
+    var(--skinbro-bg);
+}
+.skinbro-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: 0 0 238px;
+  flex-direction: column;
+  height: 100vh;
+  padding: 27px 17px 20px;
+  border-right: 1px solid var(--skinbro-line);
+  background: rgb(12 15 22 / 94%);
+  z-index: 30;
+}
+.skinbro-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px 32px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: .075em;
+}
+.skinbro-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  color: #10150b;
+  background: var(--skinbro-accent);
+  font-size: 20px;
+  font-style: italic;
+}
+.skinbro-brand-accent { color: var(--skinbro-accent); }
+.skinbro-sidebar-caption {
+  padding: 0 11px 11px;
+  color: #656c7b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.skinbro-nav { display: grid; gap: 5px; }
+.skinbro-nav-link, .skinbro-settings-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 45px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #a5abba;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.skinbro-nav-link:hover, .skinbro-settings-link:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 4%);
+}
+.skinbro-nav-link.is-active {
+  border-color: rgb(167 243 74 / 16%);
+  color: #eaffd0;
+  background: linear-gradient(90deg, rgb(167 243 74 / 13%), rgb(167 243 74 / 3%));
+}
+.skinbro-nav-icon { width: 20px; color: #8e96a7; text-align: center; font-size: 17px; }
+.skinbro-nav-link.is-active .skinbro-nav-icon { color: var(--skinbro-accent); }
+.skinbro-nav-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--skinbro-accent);
+  box-shadow: 0 0 12px rgb(167 243 74 / 60%);
+}
+.skinbro-sidebar-bottom { display: grid; gap: 13px; margin-top: auto; }
+.skinbro-online, .skinbro-topline-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a8b0be;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.skinbro-online span, .skinbro-topline-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--skinbro-accent);
+  box-shadow: 0 0 10px rgb(167 243 74 / 55%);
+}
+.skinbro-settings-link { min-height: 40px; }
+.skinbro-sidebar-note {
+  padding: 14px 10px 0;
+  border-top: 1px solid var(--skinbro-line);
+  color: #555d6c;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.skinbro-main { min-width: 0; flex: 1; }
+.skinbro-topline {
+  display: flex;
+  min-height: 53px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 3vw, 42px);
+  border-bottom: 1px solid var(--skinbro-line);
+  background: rgb(10 13 19 / 55%);
+}
+.skinbro-breadcrumb {
+  color: #dce1ea;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+.skinbro-breadcrumb span { color: #747d8e; }
+.skinbro-breadcrumb i { padding: 0 10px; color: #4f5664; font-style: normal; }
+.skinbro-topline-status { color: #737d8c; font-size: 9px; }
+.skinbro-main > #header, .skinbro-main header { max-width: 100%; }
+.skinbro-main .font-display.sticky { background-color: rgb(12 15 22 / 78%); }
+@media (max-width: 760px) {
+  .skinbro-layout { display: block; }
+  .skinbro-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 12px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--skinbro-line);
+  }
+  .skinbro-brand { padding: 0 4px 12px; }
+  .skinbro-sidebar-caption, .skinbro-sidebar-bottom { display: none; }
+  .skinbro-nav {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .skinbro-nav-link { flex: 0 0 auto; min-height: 38px; padding: 0 10px; font-size: 11px; }
+  .skinbro-nav-dot { display: none; }
+  .skinbro-topline { min-height: 42px; }
+}
