@@ -3,13 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useInventory } from "./app-context";
+import { safeLoadInventory } from "~/shared/inventory";
+
+type YandexPlayer = {
+  getData: (keys?: string[]) => Promise<Record<string, unknown>>;
+  setData: (data: Record<string, unknown>, flush?: boolean) => Promise<void>;
+};
 
 type YandexSdk = {
   features?: {
     LoadingAPI?: { ready: () => void };
     GameplayAPI?: { start: () => void; stop: () => void };
   };
+  getPlayer?: () => Promise<YandexPlayer>;
 };
 
 declare global {
@@ -19,11 +27,14 @@ declare global {
 }
 
 /**
- * Connects the Yandex Games platform when the game is opened inside its
- * player. The simulator remains usable in an ordinary browser if the SDK
- * is unavailable (for local development and preview builds).
+ * Connects Yandex Games when running inside its player. The simulator remains
+ * usable in a regular browser; its existing local inventory cache is retained.
  */
 export function YandexGamesSdk() {
+  const [inventory, setInventory] = useInventory();
+  const [cloudPlayer, setCloudPlayer] = useState<YandexPlayer>();
+  const [cloudReady, setCloudReady] = useState(false);
+
   useEffect(() => {
     let disposed = false;
     let sdk: YandexSdk | undefined;
@@ -53,10 +64,12 @@ export function YandexGamesSdk() {
         if (!window.YaGames) {
           await new Promise<void>((resolve, reject) => {
             const script = document.createElement("script");
+            // Yandex replaces /sdk.js when the game is launched from its player.
             script.src = "/sdk.js";
             script.async = true;
             script.onload = () => resolve();
-            script.onerror = () => reject(new Error("Yandex Games SDK failed to load"));
+            script.onerror = () =>
+              reject(new Error("Yandex Games SDK is unavailable"));
             document.head.appendChild(script);
           });
         }
@@ -65,6 +78,24 @@ export function YandexGamesSdk() {
         sdk = await window.YaGames.init();
         if (disposed) return;
 
+        if (sdk.getPlayer) {
+          try {
+            const player = await sdk.getPlayer();
+            const saved = await player.getData(["cs2Inventory"]);
+            if (disposed) return;
+
+            if (typeof saved.cs2Inventory === "string") {
+              const restored = safeLoadInventory(saved.cs2Inventory);
+              if (restored !== undefined) setInventory(restored);
+            }
+            setCloudPlayer(player);
+          } catch {
+            // Local inventory remains available if cloud saves are unavailable.
+          }
+        }
+
+        if (disposed) return;
+        setCloudReady(true);
         sdk.features?.LoadingAPI?.ready();
         start();
       } catch {
@@ -80,7 +111,20 @@ export function YandexGamesSdk() {
       stop();
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, []);
+  }, [setInventory]);
+
+  useEffect(() => {
+    if (!cloudReady || cloudPlayer === undefined) return;
+    const timeout = window.setTimeout(() => {
+      void cloudPlayer
+        .setData({ cs2Inventory: inventory.stringify() }, false)
+        .catch(() => {
+          // Local cache remains the fallback if the cloud write fails.
+        });
+    }, 1200);
+
+    return () => window.clearTimeout(timeout);
+  }, [cloudPlayer, cloudReady, inventory]);
 
   return null;
 }
