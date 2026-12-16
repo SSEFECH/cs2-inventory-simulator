@@ -36,6 +36,7 @@ import { SyncIndicator } from "./components/sync-indicator";
 import { SyncWarn } from "./components/sync-warn";
 import { UnlockFeed } from "./components/unlock-feed";
 import { ViewerIconHost } from "./components/viewer-icon-host";
+import { YandexGamesSdk } from "./components/yandex-games-sdk";
 import { installInterfaceSounds } from "./interface-sounds";
 import { viewerServerAvailability } from "./viewer-server-availability.server";
 import {
@@ -184,6 +185,7 @@ export default function App() {
           ))}
         </head>
         <body className="overflow-y-scroll bg-stone-800">
+          <YandexGamesSdk />
           <Splash />
           {background && (
             <Background background={appProps.preferences.background} />
