@@ -90,6 +90,19 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Build Yandex Games HTML5 client
+        run: npm run build:yandex
+
+      - name: Package Yandex Games archive
+        run: cd dist-yandex && zip -qr ../cs2-skin-simulator-yandex.zip .
+
+      - name: Upload Yandex Games archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: cs2-skin-simulator-yandex
+          path: cs2-skin-simulator-yandex.zip
+          if-no-files-found: error
+
       - name: Cleanup
         if: inputs.version
         run: rm -rf build node_modules
