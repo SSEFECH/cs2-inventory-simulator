@@ -11,7 +11,8 @@
     "test": "vitest",
     "translate": "tsx scripts/translate.ts && prettier app/translations/*.ts --write",
     "typecheck": "react-router typegen && tsc",
-    "upgrade": "npx npm-check-updates@latest --target minor -u"
+    "upgrade": "npx npm-check-updates@latest --target minor -u",
+    "build:yandex": "vite build --config vite.yandex.config.ts"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",
