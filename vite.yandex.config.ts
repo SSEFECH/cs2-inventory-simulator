@@ -4,13 +4,13 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { resolve } from "node:path";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 
-const renameYandexEntry = {
+const renameYandexEntry: Plugin = {
   name: "rename-yandex-entry",
-  generateBundle(_options: unknown, bundle: Record<string, any>) {
+  generateBundle(_options, bundle) {
     const html = bundle["yandex.html"];
-    if (html !== undefined) {
+    if (html?.type === "asset") {
       delete bundle["yandex.html"];
       bundle["index.html"] = { ...html, fileName: "index.html" };
     }
