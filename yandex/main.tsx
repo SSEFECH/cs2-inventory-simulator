@@ -88,16 +88,17 @@ function App() {
   useEffect(() => {
     let disposed = false;
     let started = false;
+    let platform: YandexSdk | undefined;
 
     const startGameplay = () => {
       if (!started && !document.hidden) {
-        sdk?.features?.GameplayAPI?.start();
+        platform?.features?.GameplayAPI?.start();
         started = true;
       }
     };
     const stopGameplay = () => {
       if (started) {
-        sdk?.features?.GameplayAPI?.stop();
+        platform?.features?.GameplayAPI?.stop();
         started = false;
       }
     };
@@ -119,7 +120,7 @@ function App() {
           });
         }
         if (disposed || !window.YaGames) return;
-        const platform = await window.YaGames.init();
+        platform = await window.YaGames.init();
         if (disposed) return;
         setSdk(platform);
         if (platform.getPlayer) {
