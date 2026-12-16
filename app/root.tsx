@@ -190,19 +190,17 @@ export default function App() {
           )}
           <Console />
           <SyncWarn />
-          {(header || inventory) && (
-            <ItemSelectorProvider>
-              <SkinbroShell>
-                {header && (
-                  <Header profile={profile} showInventoryFilter={inventory} />
-                )}
-                {inventory && <Inventory />}
-                {inventory && <UnlockFeed />}
-              </SkinbroShell>
-            </ItemSelectorProvider>
-          )}
-          <Outlet />
-          {footer && <Footer />}
+          <ItemSelectorProvider>
+            <SkinbroShell>
+              {header && (
+                <Header profile={profile} showInventoryFilter={inventory} />
+              )}
+              {inventory && <Inventory />}
+              {inventory && <UnlockFeed />}
+              <Outlet />
+              {footer && <Footer />}
+            </SkinbroShell>
+          </ItemSelectorProvider>
           <SyncIndicator />
           <ViewerIconHost />
           <ScrollRestoration />
