@@ -8,6 +8,7 @@ import { defineConfig, type Plugin } from "vite";
 
 const renameYandexEntry: Plugin = {
   name: "rename-yandex-entry",
+  enforce: "post",
   generateBundle(_options, bundle) {
     const html = bundle["yandex.html"];
     if (html?.type === "asset") {
@@ -18,6 +19,7 @@ const renameYandexEntry: Plugin = {
 };
 
 export default defineConfig({
+  publicDir: false,
   plugins: [renameYandexEntry],
   esbuild: {
     jsx: "automatic"
