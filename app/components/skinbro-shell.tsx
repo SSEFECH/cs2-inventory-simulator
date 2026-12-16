@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import type { ReactNode } from "react";
 import { NavLink } from "react-router";
 import clsx from "clsx";
-import { Logo } from "~/components/logo";
 
 const sections = [
   { to: "/", label: "Инвентарь", icon: "▦", end: true },
@@ -14,7 +14,7 @@ const sections = [
   { to: "/community", label: "Сообщество", icon: "◎" }
 ];
 
-export function SkinbroShell({ children }: { children: React.ReactNode }) {
+export function SkinbroShell({ children }: { children: ReactNode }) {
   return (
     <div className="skinbro-layout">
       <aside className="skinbro-sidebar">
