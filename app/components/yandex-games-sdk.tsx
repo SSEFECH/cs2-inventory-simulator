@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useInventory } from "./app-context";
 import { safeLoadInventory } from "~/shared/inventory";
 
@@ -32,6 +32,8 @@ declare global {
  */
 export function YandexGamesSdk() {
   const [inventory, setInventory] = useInventory();
+  const setInventoryRef = useRef(setInventory);
+  setInventoryRef.current = setInventory;
   const [cloudPlayer, setCloudPlayer] = useState<YandexPlayer>();
   const [cloudReady, setCloudReady] = useState(false);
 
@@ -86,7 +88,7 @@ export function YandexGamesSdk() {
 
             if (typeof saved.cs2Inventory === "string") {
               const restored = safeLoadInventory(saved.cs2Inventory);
-              if (restored !== undefined) setInventory(restored);
+              if (restored !== undefined) setInventoryRef.current(restored);
             }
             setCloudPlayer(player);
           } catch {
@@ -111,7 +113,7 @@ export function YandexGamesSdk() {
       stop();
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [setInventory]);
+  }, []);
 
   useEffect(() => {
     if (!cloudReady || cloudPlayer === undefined) return;
