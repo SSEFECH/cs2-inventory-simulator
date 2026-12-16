@@ -4,23 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { resolve } from "node:path";
-import { defineConfig, type Plugin } from "vite";
-
-const renameYandexEntry: Plugin = {
-  name: "rename-yandex-entry",
-  enforce: "post",
-  generateBundle(_options, bundle) {
-    const html = bundle["yandex.html"];
-    if (html?.type === "asset") {
-      delete bundle["yandex.html"];
-      bundle["index.html"] = { ...html, fileName: "index.html" };
-    }
-  }
-};
+import { defineConfig } from "vite";
 
 export default defineConfig({
   publicDir: false,
-  plugins: [renameYandexEntry],
   esbuild: {
     jsx: "automatic"
   },
@@ -29,7 +16,9 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: false,
     rollupOptions: {
-      input: resolve(process.cwd(), "yandex.html")
+      input: {
+        index: resolve(process.cwd(), "yandex.html")
+      }
     }
   },
   server: {
