@@ -31,6 +31,7 @@ import { useRootLayout } from "./components/hooks/use-root-layout";
 import { Inventory } from "./components/inventory";
 import { ItemSelectorProvider } from "./components/item-selector-context";
 import { Splash } from "./components/splash";
+import { SkinbroShell } from "./components/skinbro-shell";
 import { SyncIndicator } from "./components/sync-indicator";
 import { SyncWarn } from "./components/sync-warn";
 import { UnlockFeed } from "./components/unlock-feed";
@@ -191,13 +192,15 @@ export default function App() {
           <SyncWarn />
           {(header || inventory) && (
             <ItemSelectorProvider>
-              {header && (
-                <Header profile={profile} showInventoryFilter={inventory} />
-              )}
-              {inventory && <Inventory />}
+              <SkinbroShell>
+                {header && (
+                  <Header profile={profile} showInventoryFilter={inventory} />
+                )}
+                {inventory && <Inventory />}
+                {inventory && <UnlockFeed />}
+              </SkinbroShell>
             </ItemSelectorProvider>
           )}
-          {inventory && <UnlockFeed />}
           <Outlet />
           {footer && <Footer />}
           <SyncIndicator />
