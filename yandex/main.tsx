@@ -66,7 +66,7 @@ function App() {
 
   const cases = useMemo(
     () =>
-      CS2Economy.filterItems()
+      CS2Economy.filterItems({})
         .filter((item) => item.type === CS2ItemType.Container && !item.isDefault)
         .filter((item) => item.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
         .sort((a, b) => a.name.localeCompare(b.name))
